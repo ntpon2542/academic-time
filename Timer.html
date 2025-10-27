@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 
+      - Title: 🎆New year Countdown to 2025
+      - นี่คือการตั้งชื่อ title ของหน้าเว็บ ซึ่งจะแสดงผลบนแท็บของเบราว์เซอร์
+    -->
+    <title>🎆New year Countdown to 2025</title>
+    <!-- 
+      - Google Fonts (Chakra Petch)
+      - เพิ่มฟอนต์ 'Chakra Petch' จาก Google Fonts (รองรับภาษาไทยและอังกฤษ)
+      - เราจะใช้ฟอนต์นี้แทน font-mono เริ่มต้น
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100..900&display=swap" rel="stylesheet">
+    <!-- 
+      - Tailwind CSS
+      - script tag นี้ใช้สำหรับโหลด Tailwind CSS framework 
+      - เพื่อให้เราสามารถใช้ utility classes ในการจัดสไตล์ได้
+    -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 
+      - Tailwind Config
+      - ตั้งค่าให้ Tailwind 'font-mono' (ฟอนต์ตัวพิมพ์ดีด) 
+      - ไปใช้ฟอนต์ 'Chakra Petch' ที่เรานำเข้ามา
+    -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              // 'mono' ในที่นี้คือชื่อคลาส 'font-mono' ที่เราใช้ใน HTML
+              // เรากำลังบอก Tailwind ว่าเมื่อเจอ 'font-mono' ให้ใช้ 'Chakra Petch'
+              mono: ['"Noto Sans Thai"', 'monospace'],
+            },
+          },
+        },
+      }
+    </script>
+  </head>
+  <!-- 
+    - Body:
+    - ส่วนเนื้อหาหลักของหน้าเว็บ
+    - bg-[#0f172a]: ตั้งค่าสีพื้นหลังเป็นสีน้ำเงินเข้ม
+    - text-[#c6c8ce]: ตั้งค่าสีตัวอักษรเริ่มต้นเป็นสีเทาอ่อน
+  -->
+  <body class="text-[#212529]">
+    <!-- 
+      - Main container:
+      - grid: เปิดใช้งาน layout แบบ grid
+      - place-content-center: จัดเนื้อหาให้อยู่กึ่งกลางทั้งแนวตั้งและแนวนอน
+      - justify-items-center: จัดไอเท็มใน grid ให้อยู่กึ่งกลางตามแนวนอน
+      - gap-10: เพิ่มช่องว่างระหว่างไอเท็มใน grid
+      - h-screen: ตั้งค่าความสูงของ container ให้เต็มความสูงของหน้าจอ
+    -->
+    <div class="grid place-content-center justify-items-center gap-10 h-screen">
+      <!-- 
+        - Heading:
+        - id="hny": กำหนด ID เพื่อให้ JavaScript สามารถเลือก element นี้ได้
+        - text-8xl: ตั้งค่าขนาดตัวอักษรให้ใหญ่มาก
+        - font-mono: ใช้ฟอนต์แบบ monospaced
+        - font-bold: ทำให้ตัวอักษรเป็นตัวหนา
+      -->
+      <h1 id="hny" class="text-2xl md:text-2xl lg:text-2xl font-mono font-bold text-center px-4">
+        เปิดเทอมภาคเรียนที่ 2 ปีการศึกษา 2568 โรงเรียนบางพลีราษฎร์บำรุง วันที่ 3 พฤศจิกายน 2568
+      </h1>
+      <!-- 
+        - Countdown container:
+        - id="countdown": กำหนด ID เพื่อให้ JavaScript สามารถเลือก element นี้ได้
+        - font-mono: ใช้ฟอนต์แบบ monospaced
+        - flex: ใช้งาน Flexbox
+        - flex-wrap: อนุญาตให้กล่องขึ้นบรรทัดใหม่ในจอเล็ก
+        - justify-center: จัดกล่องให้อยู่กึ่งกลางแนวนอน
+        - gap-4 md:gap-8: เพิ่มช่องว่างระหว่างกล่อง (ช่องว่างมากขึ้นในจอใหญ่)
+        - text-center: จัดข้อความในกล่องให้อยู่กึ่งกลาง
+      -->
+      <div id="countdown" class="font-mono flex flex-wrap justify-center gap-4 md:gap-8 text-center" role="timer" aria-live="polite">
+        <!-- Box for Days -->
+        <div class="bg-slate-800/100 border border-slate-700 rounded-lg p-4 md:p-6 min-w-[100px] md:min-w-[140px] shadow-lg">
+          <div id="days" class="text-5xl md:text-7xl font-bold text-zinc-50">0</div>
+          <div class="text-sm md:text-lg text-zinc-50 mt-1">วัน</div>
+        </div>
+        <!-- Box for Hours -->
+        <div class="bg-slate-800/100 border border-slate-700 rounded-lg p-4 md:p-6 min-w-[100px] md:min-w-[140px] shadow-lg">
+          <div id="hours" class="text-5xl md:text-7xl font-bold text-zinc-50">0</div>
+          <div class="text-sm md:text-lg text-zinc-50 mt-1">ชั่วโมง</div>
+        </div>
+        <!-- Box for Minutes -->
+        <div class="bg-slate-800/100 border border-slate-700 rounded-lg p-4 md:p-6 min-w-[100px] md:min-w-[140px] shadow-lg">
+          <div id="min" class="text-5xl md:text-7xl font-bold text-zinc-50">0</div>
+          <div class="text-sm md:text-lg text-zinc-50 mt-1">นาที</div>
+        </div>
+        <!-- Box for Seconds -->
+        <div class="bg-slate-800/100 border border-slate-700 rounded-lg p-4 md:p-6 min-w-[100px] md:min-w-[140px] shadow-lg">
+          <div id="sec" class="text-5xl md:text-7xl font-bold text-zinc-50">0</div>
+          <div class="text-sm md:text-lg text-zinc-50 mt-1">วินาที</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript for the countdown logic -->
+    <script>
+      // Set the date we're counting down to
+      // ตั้งค่าวินาทีที่เรากำลังนับถอยหลัง
+      // หมายเหตุ: วันที่ในโค้ดต้นฉบับคือ "2025-10-28 12:04"
+      // หากคุณต้องการนับถอยหลังถึงปีใหม่ 2025 จริงๆ คุณควรเปลี่ยนเป็น "2025-01-01 00:00"
+      let countDownDate = new Date("2025-11-03 06:00").getTime();
+
+      // [FIX] Clear any existing interval first (to prevent re-declaration errors on hot-reload)
+      // [แก้ไข] ล้าง interval ที่อาจค้างอยู่ (เพื่อป้องกันข้อผิดพลาดในการประกาศซ้ำ khi hot-reload)
+      if (window.countdownInterval) {
+        clearInterval(window.countdownInterval);
+      }
+
+      // Update the count down every 1 second
+      // อัปเดตการนับถอยหลังทุกๆ 1 วินาที
+      // [FIX] Store the interval ID on the window object instead of a 'const'
+      // [แก้ไข] เก็บ interval ID ไว้บน window object แทนการใช้ 'const'
+      window.countdownInterval = setInterval(() => {
+        // Get today's date and time
+        // รับวันที่และเวลาปัจจุบัน
+        let now = new Date().getTime();
+
+        // Find the distance between now and the count down date
+        // ค้นหาระยะห่างระหว่างเวลาปัจจุบันและวันที่นับถอยหลัง
+        let distance = countDownDate - now;
+
+        // Time calculations for days, hours, minutes and seconds
+        // การคำนวณเวลาสำหรับ วัน, ชั่วโมง, นาที และวินาที
+        const millisecondsPerDay = 1000 * 60 * 60 * 24;
+        const millisecondsPerHour = 1000 * 60 * 60;
+        const millisecondsPerMinute = 1000 * 60;
+        const millisecondsPerSecond = 1000;
+
+        // คำนวณเวลาที่เหลือ
+        let daysRemaining = Math.floor(distance / millisecondsPerDay);
+        let hoursRemaining = Math.floor(
+          (distance % millisecondsPerDay) / millisecondsPerHour
+        );
+        let minutesRemaining = Math.floor(
+          (distance % millisecondsPerHour) / millisecondsPerMinute
+        );
+        let secondsRemaining = Math.floor(
+          (distance % millisecondsPerMinute) / millisecondsPerSecond
+        );
+
+        // Display the result in the elements with corresponding IDs
+        // แสดงผลลัพธ์ใน elements ที่มี ID ตรงกัน
+        document.getElementById("days").innerHTML = daysRemaining;
+        document.getElementById("hours").innerHTML = hoursRemaining;
+        document.getElementById("min").innerHTML = minutesRemaining;
+        document.getElementById("sec").innerHTML = secondsRemaining;
+
+        // If the count down is finished, write some text
+        // หากการนับถอยหลังสิ้นสุดลง ให้แสดงข้อความ
+        if (distance < 0) {
+          // [FIX] Use the interval ID from the window object
+          // [แก้ไข] ใช้ interval ID จาก window object
+          clearInterval(window.countdownInterval);
+          
+          // Hide the countdown element
+          // ซ่อนกล่องนับถอยหลัง
+          const countdownElement = document.getElementById("countdown");
+          if (countdownElement) {
+            countdownElement.style.display = "none";
+          }
+          
+          // Change the heading text and style
+          // เปลี่ยนข้อความและสไตล์ของหัวเรื่อง
+          const hnyElement = document.getElementById("hny");
+          if (hnyElement) {
+            hnyElement.innerHTML = "ถึงเวลาเปิดเทอมแล้ว! 🎉";
+            hnyElement.classList.remove("text-3xl", "md:text-4xl", "lg:text-5xl");
+            hnyElement.classList.add("text-5xl", "md:text-7xl");
+            // Ensure it's centered (it already is, but just in case)
+            hnyElement.classList.add("text-center");
+          }
+        }
+      }, 1000);
+    </script>
+  </body>
+</html>
+
